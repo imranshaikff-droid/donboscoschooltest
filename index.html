@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don Bosco Concept High School</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{overflow:hidden;background:#000;color:#fff;}
+
+/* NAVBAR */
+header{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(6px);
+z-index:1000;
+}
+
+header h3{font-size:clamp(14px,2vw,20px);}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+}
+
+nav a{
+margin-left:20px;
+cursor:pointer;
+transition:0.3s;
+font-size:clamp(12px,1.2vw,16px);
+}
+
+nav a:hover{color:#00e5ff;}
+
+/* PAGE SYSTEM */
+.page{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:0 8%;
+opacity:0;
+pointer-events:none;
+transition:opacity 0.4s ease;
+}
+
+.page.active{
+opacity:1;
+pointer-events:auto;
+z-index:2;
+}
+
+.page::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+top:0;
+left:0;
+}
+
+.content{
+position:relative;
+z-index:3;
+max-width:1000px;
+animation:fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+font-size:clamp(26px,5vw,52px);
+margin-bottom:20px;
+}
+
+p{
+font-size:clamp(14px,1.5vw,18px);
+line-height:1.7;
+margin-bottom:15px;
+}
+
+/* BUTTON */
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 30px;
+border-radius:40px;
+background:linear-gradient(45deg,#00f2ff,#0072ff);
+color:white;
+text-decoration:none;
+transition:0.3s;
+font-size:clamp(13px,1.2vw,16px);
+}
+.btn:hover{
+transform:scale(1.08);
+background:linear-gradient(45deg,#ff512f,#dd2476);
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:30px;
+width:100%;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+padding:25px;
+border-radius:12px;
+transition:0.3s;
+font-size:clamp(14px,1.2vw,16px);
+}
+.card:hover{
+transform:translateY(-6px);
+background:rgba(255,255,255,0.2);
+}
+
+/* FLOAT BUTTON */
+.float-ad{
+position:fixed;
+bottom:20px;
+right:20px;
+padding:12px 22px;
+border-radius:50px;
+background:linear-gradient(45deg,#ff9800,#ff5722);
+cursor:pointer;
+z-index:2000;
+transition:0.3s;
+font-size:clamp(12px,1vw,15px);
+}
+.float-ad:hover{transform:scale(1.1);}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:0.3s ease;
+z-index:3000;
+padding:20px;
+}
+
+.popup.active{
+opacity:1;
+pointer-events:auto;
+}
+
+.popup-box{
+background:white;
+color:black;
+padding:30px;
+border-radius:15px;
+max-width:400px;
+width:100%;
+text-align:center;
+animation:pop 0.3s ease;
+}
+
+@keyframes pop{
+from{transform:scale(0.8);}
+to{transform:scale(1);}
+}
+
+/* RESPONSIVE NAV STACK ON SMALL SCREENS */
+@media(max-width:768px){
+header{
+flex-direction:column;
+gap:10px;
+padding:15px;
+}
+nav{
+justify-content:center;
+flex-wrap:wrap;
+}
+nav a{
+margin:8px;
+}
+}
+
+/* LARGE TV SCREEN OPTIMIZATION */
+@media(min-width:1600px){
+.content{
+max-width:1200px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h3>Don Bosco Concept High School</h3>
+<nav>
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('about')">About</a>
+<a onclick="showPage('special')">Special</a>
+<a onclick="showPage('academics')">Academics</a>
+<a onclick="showPage('contact')">Contact</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="page active" style="background-image:url('https://images.unsplash.com/photo-1580582932707-520aed937b7b');">
+<div class="content">
+<h1>Excellence. Discipline. Future Leaders.</h1>
+<p>Empowering students with strong academic foundations, leadership skills, and moral integrity.</p>
+<a class="btn" onclick="showPage('about')">Explore More</a>
+</div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page" style="background-image:url('https://images.unsplash.com/photo-1509062522246-3755977927d7');">
+<div class="content">
+<h1>About Our Institution</h1>
+<p>We provide structured concept-based learning that ensures clarity, discipline, and holistic development for every student.</p>
+</div>
+</div>
+
+<!-- SPECIAL -->
+<div id="special" class="page" style="background-image:url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6');">
+<div class="content">
+<h1>What Makes Us Special</h1>
+<div class="grid">
+<div class="card">Experienced Faculty</div>
+<div class="card">Smart Classrooms</div>
+<div class="card">Value-Based Education</div>
+<div class="card">Holistic Growth</div>
+</div>
+</div>
+</div>
+
+<!-- ACADEMICS -->
+<div id="academics" class="page" style="background-image:url('https://images.unsplash.com/photo-1577896851231-70ef18881754');">
+<div class="content">
+<h1>Academic Excellence</h1>
+<p>Strong fundamentals, competitive preparation, and regular assessments ensure continuous progress.</p>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="page" style="background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1');">
+<div class="content">
+<h1>Contact Us</h1>
+<p>📍 Nellore, Andhra Pradesh</p>
+<p>📞 084640 90955</p>
+<a href="https://maps.google.com/?q=Don+Bosco+Concept+High+School+Nellore" target="_blank" class="btn">View on Maps</a>
+</div>
+</div>
+
+<div class="float-ad" onclick="openPopup()">Admissions Open</div>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+<h2>Admissions 2026-27</h2>
+<p>Limited seats available. Contact the school office today.</p>
+<button class="btn" onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function openPopup(){
+document.getElementById('popup').classList.add('active');
+}
+
+function closePopup(){
+document.getElementById('popup').classList.remove('active');
+}
+</script>
+
+</body>
+</html>
